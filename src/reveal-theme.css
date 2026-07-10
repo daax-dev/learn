@@ -1,0 +1,130 @@
+/*
+ * Reveal.js theme mapped onto the daax design tokens. Applied inside the
+ * embedded deck container only (.reveal is scoped by reveal.js).
+ */
+/* reveal.css defaults the viewport to white; map it to the daax card token so
+   it works in both themes. */
+.reveal-viewport {
+  background-color: hsl(var(--card)) !important;
+}
+
+.reveal {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: hsl(var(--foreground));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1.15;
+  margin-bottom: 0.5em;
+}
+
+.reveal h1 {
+  font-size: 2.1em;
+}
+.reveal h2 {
+  font-size: 1.5em;
+}
+.reveal h3 {
+  font-size: 1.15em;
+  color: hsl(var(--muted-foreground));
+}
+
+.reveal p,
+.reveal li {
+  line-height: 1.4;
+}
+
+.reveal ul,
+.reveal ol {
+  display: block;
+  margin-left: 1em;
+}
+
+.reveal li {
+  margin-bottom: 0.35em;
+}
+
+.reveal strong {
+  color: hsl(var(--foreground));
+}
+
+.reveal em {
+  color: hsl(var(--muted-foreground));
+}
+
+.reveal a {
+  color: hsl(var(--chart-1));
+  text-decoration: none;
+}
+
+.reveal blockquote {
+  background: hsl(var(--muted));
+  border-left: 3px solid hsl(var(--border));
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  padding: 0.6em 1em;
+  font-style: normal;
+  width: 100%;
+}
+
+.reveal code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: hsl(var(--muted));
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+.reveal pre {
+  width: 100%;
+  box-shadow: none;
+  font-size: 0.6em;
+}
+
+.reveal pre code {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-md);
+  padding: 1em;
+  max-height: 460px;
+  background: hsl(var(--card));
+}
+
+.reveal .controls {
+  color: hsl(var(--foreground));
+}
+
+.reveal .progress {
+  color: hsl(var(--primary));
+  height: 4px;
+}
+
+.reveal table {
+  font-size: 0.8em;
+}
+.reveal table th,
+.reveal table td {
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.3em 0.6em;
+}
+
+/* Lead / title slide accents */
+.reveal .lead h2 {
+  font-size: 1.8em;
+}
+.reveal .subtle {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9em;
+}
