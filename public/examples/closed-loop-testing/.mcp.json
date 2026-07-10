@@ -1,0 +1,10 @@
+{
+  "//": "Project-scoped MCP servers. Committed to the repo so the whole team (and CI) gets the same tools. Claude Code reads this at startup.",
+  "mcpServers": {
+    "playwright": {
+      "//": "Microsoft's Playwright MCP server. Gives the agent a real browser it can drive and read back as an accessibility-tree snapshot — closing the loop on UI changes without a human describing what's on screen.",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless"]
+    }
+  }
+}

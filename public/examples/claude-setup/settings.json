@@ -1,0 +1,67 @@
+{
+  "//": "Project .claude/settings.json — committed to the repo so the whole team shares the same guardrails. Precedence: enterprise > project (.claude/settings.json) > user (~/.claude/settings.json). Local-only overrides go in .claude/settings.local.json (git-ignored).",
+
+  "permissions": {
+    "//allow": "Auto-approved with NO prompt. A generous allow-list of safe, read-only commands is what actually ends approval fatigue — the agent stops interrupting you for `git status` and `ls`.",
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(rg:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm exec vitest:*)",
+      "Bash(pnpm exec tsc:*)",
+      "Bash(pnpm exec eslint:*)",
+      "Bash(./verify.sh)",
+      "Read(//workspace/**)"
+    ],
+
+    "//deny": "Hard block — the action never runs and the user is NOT prompted (no way to 'approve through' it). This is how you stop dangerous actions deterministically instead of relying on a tired human clicking 'no'.",
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr edit:*)",
+      "Bash(rm -rf:*)",
+      "Bash(curl:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*secret*)",
+      "WebFetch"
+    ],
+
+    "//ask": "Prompt for explicit approval. Reserve this for the genuinely-consequential middle ground so a prompt still means something.",
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Write(./**)",
+      "Edit(./**)"
+    ],
+
+    "//defaultMode": "acceptEdits auto-accepts file edits but still gates Bash/other tools through the rules above.",
+    "defaultMode": "acceptEdits"
+  },
+
+  "//hooks": "Deterministic, code-driven guardrails. A PreToolUse hook runs before the matched tool; if it exits non-zero (2), the action is blocked and stderr is shown to the model so it self-corrects. Belt-and-suspenders on top of permissions.deny — and it can encode logic a static allow/deny list can't.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/block-dangerous.sh"
+          }
+        ]
+      }
+    ]
+  },
+
+  "//enableAllProjectMcpServers": "Only auto-enable MCP servers you trust from .mcp.json; scope tools to what the task needs.",
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": ["playwright"]
+}

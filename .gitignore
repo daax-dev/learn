@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vite
+
+# local build/test artifacts
+.playwright-mcp
+*.png

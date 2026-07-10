@@ -1,0 +1,23 @@
+# learn.daax.dev — one-command local run.
+#
+#   docker compose up --build
+#
+# Then open http://localhost:8080  (the reveal.js presentation loads first).
+#
+# The image is a static build served by nginx; reveal.js and every deck/example
+# are baked into the image, so it runs fully offline with no external calls.
+
+services:
+  learn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Root deploy by default. For a sub-URI (e.g. behind learn.daax.dev/learn)
+        # set BASE_PATH=/learn/ (with a trailing slash) and route that prefix here.
+        BASE_PATH: ${BASE_PATH:-/}
+    image: learn-daax:local
+    container_name: learn-daax
+    restart: unless-stopped
+    ports:
+      - "8080:80"

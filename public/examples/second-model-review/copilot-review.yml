@@ -1,0 +1,63 @@
+# .github/workflows/pr-checks.yml
+#
+# The DETERMINISTIC half of automated review: a hard gate that runs the
+# project's verify suite on every PR and posts the result. It complements — it
+# does not replace — the AI review.
+#
+# GitHub Copilot's *code review* itself is not triggered from a workflow: you
+# enable it with a branch ruleset rule ("Automatically request Copilot code
+# review" → REST type `copilot_code_review`). See copilot-review-ruleset.json.
+# So the two layers are:
+#   1. Copilot (AI review)     → enabled via ruleset, comments on the PR.
+#   2. This workflow (CI gate)  → typecheck / lint / test, blocks merge if red.
+# The agent reads both and loops until each is clean.
+
+name: PR checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write # to post the sticky status comment
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+
+      # One gate, same command the agent runs locally (see verify.sh).
+      - name: Verify (typecheck · lint · test · build)
+        id: verify
+        run: pnpm verify
+
+      # Give the agent a machine-readable signal to loop on.
+      - name: Comment result
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ok = '${{ steps.verify.outcome }}' === 'success';
+            const body = ok
+              ? '✅ **verify passed** — checks are green.'
+              : '❌ **verify failed** — see the job log. Fix, push, and I will re-run.';
+            const { data: comments } = await github.rest.issues.listComments({
+              ...context.repo, issue_number: context.issue.number,
+            });
+            const marker = '<!-- pr-checks -->';
+            const existing = comments.find(c => c.body.includes(marker));
+            const payload = `${marker}\n${body}`;
+            if (existing) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body: payload });
+            } else {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: payload });
+            }

@@ -1,0 +1,42 @@
+{
+  "//": "GitHub branch ruleset (importable JSON). Auto-requests Copilot code review on every PR to main AND protects the branch so the agent loop can't erase history. Import via: Repo → Settings → Rules → Rulesets → New branch ruleset → Import a ruleset. Copilot auto-review requires a Copilot Pro/Pro+/Max (or Business/Enterprise) plan.",
+  "name": "protect-main-and-request-copilot-review",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": ["~DEFAULT_BRANCH"],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "//": "The standalone Copilot rule (GA, Sept 2025). UI label: 'Automatically request Copilot code review'. review_on_push re-reviews new commits so the review loop stays current; review_draft_pull_requests catches errors before human review.",
+      "type": "copilot_code_review",
+      "parameters": {
+        "review_on_push": true,
+        "review_draft_pull_requests": false
+      }
+    },
+    {
+      "//": "Require a PR with at least one approving review; keep review threads honest.",
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": true,
+        "allowed_merge_methods": ["squash", "merge"]
+      }
+    },
+    {
+      "//": "Block force-push / history rewrite — the loop cannot rewrite main.",
+      "type": "non_fast_forward"
+    },
+    {
+      "//": "Block branch deletion.",
+      "type": "deletion"
+    }
+  ]
+}
