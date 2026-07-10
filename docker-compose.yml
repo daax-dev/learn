@@ -16,6 +16,9 @@ services:
         # Root deploy by default. For a sub-URI (e.g. behind learn.daax.dev/learn)
         # set BASE_PATH=/learn/ (with a trailing slash) and route that prefix here.
         BASE_PATH: ${BASE_PATH:-/}
+        # Corporate TLS-inspection proxy (Zscaler, Netskope, ...)? Drop the root
+        # CA PEM into ./certs/ and run:  CORP_CA_CERT=your-ca.crt docker compose up --build
+        CORP_CA_CERT: ${CORP_CA_CERT:-}
     image: learn-daax:local
     container_name: learn-daax
     restart: unless-stopped

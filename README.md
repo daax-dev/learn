@@ -39,6 +39,24 @@ production build into `dist/`:
 Use `docker compose up --build` instead when you want to build **and** run the
 containerized nginx image (http://localhost:8080).
 
+### Behind a corporate proxy (Zscaler, Netskope, …)
+
+If your network runs a TLS-inspection proxy, `npm install` fails with
+`SELF_SIGNED_CERT_IN_CHAIN` because the proxy re-signs TLS with a private root
+CA. Trust it by dropping the root CA PEM into `certs/` and pointing the build at
+it — the filename is yours to choose:
+
+```bash
+# Native build
+./rebuild.sh --ca-cert zscaler-root.crt
+
+# Docker build + run
+CORP_CA_CERT=zscaler-root.crt docker compose up --build
+```
+
+Left unset, both paths behave exactly as before. See `certs/README.md` for
+details.
+
 ## The modules
 
 1. **Spec First** — start from a spec with acceptance criteria, not a one-liner.
