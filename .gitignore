@@ -7,6 +7,8 @@ dist
 # local build/test artifacts
 .playwright-mcp
 *.png
+test-results
+playwright-report
 
 # corporate TLS-inspection CA certs (org-specific; drop into ./certs/)
 certs/*.crt

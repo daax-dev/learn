@@ -24,6 +24,8 @@ npm install
 npm run dev      # Vite dev server on http://localhost:5173
 npm run build    # typecheck + production build into dist/
 npm run preview  # serve the production build
+npm run test:e2e # build, then run the Playwright smoke test against it
+                 # (first time: npx playwright install chromium)
 ```
 
 ### Clean rebuild
